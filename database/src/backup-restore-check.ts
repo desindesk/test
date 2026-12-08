@@ -13,13 +13,33 @@ export interface BackupRestoreVerificationResult {
 }
 
 export function findPostgresCliBinDir(): string | null {
+  const ext = process.platform === 'win32' ? '.exe' : '';
+  const hasCliBins = (dir: string): boolean =>
+    existsSync(path.join(dir, `pg_dump${ext}`)) && existsSync(path.join(dir, `psql${ext}`));
+
   const candidates = [
+    process.env.POSTGRES_BIN_DIR,
+    process.env.PGBIN,
     'C:\\Program Files\\PostgreSQL\\18\\bin',
     'C:\\Program Files\\PostgreSQL\\17\\bin',
     'C:\\Program Files\\PostgreSQL\\16\\bin',
-  ];
+    'C:\\Program Files\\PostgreSQL\\15\\bin',
+    'C:\\Program Files\\PostgreSQL\\14\\bin',
+    '/opt/homebrew/opt/postgresql@18/bin',
+    '/opt/homebrew/opt/postgresql@17/bin',
+    '/opt/homebrew/opt/postgresql@16/bin',
+    '/opt/homebrew/bin',
+    '/usr/local/opt/postgresql@18/bin',
+    '/usr/local/opt/postgresql@17/bin',
+    '/usr/local/opt/postgresql@16/bin',
+    '/usr/local/bin',
+    '/usr/lib/postgresql/18/bin',
+    '/usr/lib/postgresql/17/bin',
+    '/usr/lib/postgresql/16/bin',
+  ].filter((d): d is string => Boolean(d));
+
   for (const dir of candidates) {
-    if (existsSync(path.join(dir, 'pg_dump.exe')) && existsSync(path.join(dir, 'psql.exe'))) {
+    if (hasCliBins(dir)) {
       return dir;
     }
   }

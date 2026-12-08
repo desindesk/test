@@ -207,6 +207,7 @@ test('launches hardened Electron desktop shell with sandboxed renderer and allow
 });
 
 test('completes Google PKCE flow via Windows/OS second-instance cwos:// callback, updates renderer UI via push event, and creates Organisation', async () => {
+  test.setTimeout(90_000);
   const serverScript = path.resolve(process.cwd(), 'tests/helpers/phase01-oidc-e2e-server.mjs');
   let apiProc: ChildProcess | null = null;
   const started = await new Promise<{
@@ -277,10 +278,13 @@ test('completes Google PKCE flow via Windows/OS second-instance cwos:// callback
     AUTH0_AUDIENCE: started.audience,
   };
 
+  const macCiKeychainArgs =
+    process.platform === 'darwin' && process.env.CI ? ['--use-mock-keychain'] : [];
+
   const electronApp = await electron.launch({
     executablePath: electronExecutablePath,
     cwd: desktopDir,
-    args: ['dist/main/index.cjs'],
+    args: ['dist/main/index.cjs', ...macCiKeychainArgs],
     env: electronEnv,
   });
 
@@ -329,11 +333,15 @@ test('completes Google PKCE flow via Windows/OS second-instance cwos:// callback
     // Trigger real OS single-instance cwos:// protocol handoff via a second Electron launch
     const callbackUri = `cwos://auth/callback?code=${encodeURIComponent(code)}&state=${encodeURIComponent(state)}`;
     const secondExitCode = await new Promise<number | null>((resolve, reject) => {
-      const child = spawn(electronExecutablePath, ['dist/main/index.cjs', callbackUri], {
-        cwd: desktopDir,
-        env: electronEnv,
-        stdio: 'ignore',
-      });
+      const child = spawn(
+        electronExecutablePath,
+        ['dist/main/index.cjs', callbackUri, ...macCiKeychainArgs],
+        {
+          cwd: desktopDir,
+          env: electronEnv,
+          stdio: 'ignore',
+        },
+      );
       child.on('error', reject);
       child.on('exit', (exitCode) => resolve(exitCode));
     });
