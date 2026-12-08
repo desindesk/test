@@ -1,0 +1,27 @@
+{
+  "name": "@cwos/worker",
+  "version": "0.1.0-phase00",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "node --watch ./dist/index.js",
+    "start": "node ./dist/index.js"
+  },
+  "dependencies": {
+    "@cwos/database": "workspace:*",
+    "@cwos/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.11"
+  }
+}

@@ -1,0 +1,173 @@
+/* Creative Work OS — Design System Tokens (UX Spec §18.1, §39.3, §44) */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Typography */
+  --cwos-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --cwos-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --cwos-text-xs: 0.75rem;
+  --cwos-text-sm: 0.875rem;
+  --cwos-text-md: 0.9375rem;
+  --cwos-text-lg: 1.125rem;
+  --cwos-text-xl: 1.375rem;
+
+  /* Calm studio neutral surfaces (UX §18.1) */
+  --cwos-bg-canvas: #ffffff;
+  --cwos-bg-subtle: #f7f8fa;
+  --cwos-bg-muted: #eef0f4;
+  --cwos-bg-elevated: #ffffff;
+  --cwos-bg-hover: #f1f3f7;
+
+  /* Text hierarchy */
+  --cwos-fg-primary: #17191c;
+  --cwos-fg-secondary: #525866;
+  --cwos-fg-muted: #767d8c;
+  --cwos-fg-inverse: #ffffff;
+
+  /* Borders & dividers */
+  --cwos-border-subtle: #e4e7ec;
+  --cwos-border-strong: #cbd1dc;
+
+  /* Restrained blue active accent */
+  --cwos-accent: #2563eb;
+  --cwos-accent-hover: #1d4ed8;
+  --cwos-accent-soft: #eff6ff;
+
+  /* Semantic states (text always accompanies colour) */
+  --cwos-status-info-bg: #eff6ff;
+  --cwos-status-info-fg: #1e40af;
+  --cwos-status-warn-bg: #fffbeb;
+  --cwos-status-warn-fg: #92400e;
+  --cwos-status-danger-bg: #fef2f2;
+  --cwos-status-danger-fg: #991b1b;
+  --cwos-status-success-bg: #ecfdf5;
+  --cwos-status-success-fg: #065f46;
+
+  /* Spacing & Layout */
+  --cwos-space-1: 4px;
+  --cwos-space-2: 8px;
+  --cwos-space-3: 12px;
+  --cwos-space-4: 16px;
+  --cwos-space-5: 20px;
+  --cwos-space-6: 24px;
+  --cwos-space-8: 32px;
+  --cwos-space-10: 40px;
+
+  --cwos-sidebar-width: 248px;
+  --cwos-shell-height: 52px;
+
+  /* Radius & Elevation */
+  --cwos-radius-sm: 4px;
+  --cwos-radius-md: 6px;
+  --cwos-radius-lg: 10px;
+  --cwos-radius-pill: 9999px;
+
+  --cwos-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --cwos-shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --cwos-shadow-lg: 0 10px 28px rgba(16, 24, 40, 0.14);
+
+  /* Focus ring */
+  --cwos-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #2563eb;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --cwos-bg-canvas: #111317;
+  --cwos-bg-subtle: #181b21;
+  --cwos-bg-muted: #222630;
+  --cwos-bg-elevated: #1c2028;
+  --cwos-bg-hover: #252a34;
+
+  --cwos-fg-primary: #f3f4f6;
+  --cwos-fg-secondary: #a1a8b8;
+  --cwos-fg-muted: #7c8496;
+  --cwos-fg-inverse: #111317;
+
+  --cwos-border-subtle: #282d38;
+  --cwos-border-strong: #3a4150;
+
+  --cwos-accent: #60a5fa;
+  --cwos-accent-hover: #3b82f6;
+  --cwos-accent-soft: rgba(59, 130, 246, 0.14);
+
+  --cwos-status-info-bg: rgba(59, 130, 246, 0.15);
+  --cwos-status-info-fg: #93c5fd;
+  --cwos-status-warn-bg: rgba(245, 158, 11, 0.15);
+  --cwos-status-warn-fg: #fcd34d;
+  --cwos-status-danger-bg: rgba(239, 68, 68, 0.16);
+  --cwos-status-danger-fg: #fca5a5;
+  --cwos-status-success-bg: rgba(16, 185, 129, 0.16);
+  --cwos-status-success-fg: #6ee7b7;
+
+  --cwos-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --cwos-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --cwos-shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.55);
+
+  --cwos-focus-ring: 0 0 0 2px #111317, 0 0 0 4px #60a5fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] {
+    color-scheme: dark;
+
+    --cwos-bg-canvas: #111317;
+    --cwos-bg-subtle: #181b21;
+    --cwos-bg-muted: #222630;
+    --cwos-bg-elevated: #1c2028;
+    --cwos-bg-hover: #252a34;
+
+    --cwos-fg-primary: #f3f4f6;
+    --cwos-fg-secondary: #a1a8b8;
+    --cwos-fg-muted: #7c8496;
+    --cwos-fg-inverse: #111317;
+
+    --cwos-border-subtle: #282d38;
+    --cwos-border-strong: #3a4150;
+
+    --cwos-accent: #60a5fa;
+    --cwos-accent-hover: #3b82f6;
+    --cwos-accent-soft: rgba(59, 130, 246, 0.14);
+
+    --cwos-status-info-bg: rgba(59, 130, 246, 0.15);
+    --cwos-status-info-fg: #93c5fd;
+    --cwos-status-warn-bg: rgba(245, 158, 11, 0.15);
+    --cwos-status-warn-fg: #fcd34d;
+    --cwos-status-danger-bg: rgba(239, 68, 68, 0.16);
+    --cwos-status-danger-fg: #fca5a5;
+    --cwos-status-success-bg: rgba(16, 185, 129, 0.16);
+    --cwos-status-success-fg: #6ee7b7;
+
+    --cwos-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --cwos-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --cwos-shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.55);
+
+    --cwos-focus-ring: 0 0 0 2px #111317, 0 0 0 4px #60a5fa;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--cwos-font-sans);
+  font-size: var(--cwos-text-md);
+  color: var(--cwos-fg-primary);
+  background: var(--cwos-bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cwos-focusable:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--cwos-focus-ring);
+}

@@ -1,0 +1,79 @@
+name: Creative Work OS Phase 00 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-foundation:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: cwos_test
+          POSTGRES_PASSWORD: cwos_test_password
+          POSTGRES_DB: cwos_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://cwos_test:cwos_test_password@localhost:5432/cwos_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck workspace
+        run: pnpm typecheck
+      - name: Lint architecture & TypeScript
+        run: pnpm lint
+      - name: Build packages and apps
+        run: pnpm build
+      - name: Run PostgreSQL migrations
+        run: pnpm db:migrate
+      - name: Unit tests
+        run: pnpm test:unit
+      - name: Integration tests
+        run: pnpm test:integration
+      - name: Native desktop foundation tests
+        run: pnpm test:native
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install chromium
+      - name: E2E tests (Web)
+        run: pnpm exec playwright test --project=web-chromium
+
+  desktop-platform-validation:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build desktop shell
+        run: pnpm --filter @cwos/desktop build
+      - name: Native desktop validation
+        run: pnpm test:native
+      - name: Electron Playwright security verification
+        run: pnpm exec playwright test --project=desktop-electron

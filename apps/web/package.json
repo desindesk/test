@@ -1,0 +1,26 @@
+{
+  "name": "@cwos/web",
+  "version": "0.1.0-phase00",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@cwos/api-contracts": "workspace:*",
+    "@cwos/domain": "workspace:*",
+    "@cwos/sync-contracts": "workspace:*",
+    "@cwos/ui": "workspace:*",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.10",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}

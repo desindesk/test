@@ -1,0 +1,37 @@
+{
+  "name": "@cwos/api",
+  "version": "0.1.0-phase00",
+  "private": true,
+  "type": "module",
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "node --watch ./dist/main.js",
+    "start": "node ./dist/main.js"
+  },
+  "dependencies": {
+    "@cwos/api-contracts": "workspace:*",
+    "@cwos/database": "workspace:*",
+    "@cwos/domain": "workspace:*",
+    "@cwos/sync-contracts": "workspace:*",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "express": "^5.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/pg": "^8.11.11"
+  }
+}

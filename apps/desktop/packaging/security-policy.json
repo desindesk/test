@@ -1,0 +1,17 @@
+{
+  "runtime": "electron",
+  "gate": "T-DESK-01",
+  "requiredWebPreferences": {
+    "nodeIntegration": false,
+    "contextIsolation": true,
+    "sandbox": true,
+    "webSecurity": true,
+    "allowRunningInsecureContent": false,
+    "webviewTag": false
+  },
+  "supportedPlatformsForReleaseQualification": ["windows", "macos"],
+  "notes": [
+    "Linux is not officially qualified in MVP unless tested separately (Tech §40.6).",
+    "Signed installers, auto-updater rollback verification, and macOS notarization remain release gates under T-DESK-01."
+  ]
+}
